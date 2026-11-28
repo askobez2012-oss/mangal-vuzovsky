@@ -1,0 +1,6 @@
+{
+  "name": "Мангал на Вузовському",
+  "description": "Справжня шаурма на деревному вугіллі в Одесі на мікрорайоні Вузовський. Свіже м'ясо з мангалу, фірмові соуси та швидке передзамовлення без черги.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
