@@ -77,7 +77,9 @@ export function Hero() {
               <span className="font-medium text-zinc-200">{STORE_INFO.hours}</span>
               <span aria-hidden="true">·</span>
               <span className="font-mono tabular-nums">Видача: {STORE_INFO.prepTime}</span>
-              <span aria-hidden="true">·</span>
+              {STORE_INFO.phoneDisplay && (
+                <span aria-hidden="true">·</span>
+              )}
               {STORE_INFO.phoneDisplay && (
                 <a
                   href={STORE_INFO.phoneHref}
