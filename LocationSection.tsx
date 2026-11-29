@@ -57,20 +57,22 @@ export function LocationSection() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-orange-400" aria-hidden="true" />
-                  <div>
-                    <dt className="text-xs text-zinc-400">Телефон для швидкого дзвінка</dt>
-                    <dd className="mt-0.5">
-                      <a
-                        href={STORE_INFO.phoneHref}
-                        className="font-mono text-base font-semibold tabular-nums text-white hover:text-orange-400 transition-colors"
-                      >
-                        {STORE_INFO.phoneDisplay}
-                      </a>
-                    </dd>
+                {STORE_INFO.phoneDisplay && (
+                  <div className="flex items-start gap-3.5">
+                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-orange-400" aria-hidden="true" />
+                    <div>
+                      <dt className="text-xs text-zinc-400">Телефон для швидкого дзвінка</dt>
+                      <dd className="mt-0.5">
+                        <a
+                          href={STORE_INFO.phoneHref}
+                          className="font-mono text-base font-semibold tabular-nums text-white hover:text-orange-400 transition-colors"
+                        >
+                          {STORE_INFO.phoneDisplay}
+                        </a>
+                      </dd>
+                    </div>
                   </div>
-                </div>
+                )}
               </dl>
             </div>
 
