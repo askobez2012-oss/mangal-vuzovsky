@@ -241,7 +241,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
 ];
 
-const STORE_PHONE = (import.meta.env.VITE_STORE_PHONE ?? '').replace(/\\D/g, '');
+const STORE_PHONE = (import.meta.env.VITE_STORE_PHONE ?? '').replace(/\D/g, '');
 
 export const STORE_INFO = {
   brandName: 'Мангал на Вузовському',
