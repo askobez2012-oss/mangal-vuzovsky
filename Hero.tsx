@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowDown, Flame, MapPin } from 'lucide-react';
 import { STORE_INFO } from './menuData';
 
-const HERO_IMAGE_PATH = '/src/assets/images/hero_mangal_shawarma_1795862637619.jpg';
+const HERO_IMAGE_PATH = '/hero_mangal_shawarma_1795862637619.jpg';
 
 const CRAFT_PILLARS = [
   {
