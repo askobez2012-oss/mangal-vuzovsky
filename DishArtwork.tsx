@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Flame } from 'lucide-react';
-import type { MenuItem } from '../data/menuData';
+import type { MenuItem } from './menuData';
 
 interface DishVisualProps {
   item: MenuItem;
