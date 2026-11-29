@@ -103,23 +103,6 @@ export function LocationSection() {
                 <ExternalLink className="h-4 w-4 text-zinc-400" aria-hidden="true" />
               </a>
 
-              <a
-                href={STORE_INFO.telegramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-700 px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-orange-500 hover:text-white whitespace-nowrap shrink-0"
-              >
-                Telegram
-              </a>
-
-              <a
-                href={STORE_INFO.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-700 px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-orange-500 hover:text-white whitespace-nowrap shrink-0"
-              >
-                Instagram
-              </a>
             </div>
           </div>
 
