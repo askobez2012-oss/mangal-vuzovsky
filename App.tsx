@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
-import { CartDrawer } from './components/CartDrawer';
-import { CraftAndReviews } from './components/CraftAndReviews';
-import { CustomizerModal } from './components/CustomizerModal';
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { LocationSection } from './components/LocationSection';
-import { MenuSection } from './components/MenuSection';
+import { CartDrawer } from './CartDrawer';
+import { CraftAndReviews } from './CraftAndReviews';
+import { CustomizerModal } from './CustomizerModal';
+import { Header } from './Header';
+import { Hero } from './Hero';
+import { LocationSection } from './LocationSection';
+import { MenuSection } from './MenuSection';
 import {
   SIZES,
   STORE_INFO,
@@ -15,7 +15,7 @@ import {
   type MenuItem,
   type SauceOption,
   type SizeOption,
-} from './data/menuData';
+} from './menuData';
 
 export default function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
@@ -29,9 +29,7 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
 
-  const showToast = (message: string) => {
-    setToastMessage(message);
-  };
+  const showToast = (message: string) => setToastMessage(message);
 
   const handleAddCustomizedItem = ({
     menuItem,
@@ -48,14 +46,12 @@ export default function App() {
     quantity: number;
     unitPrice: number;
   }) => {
-    const addonKey = addons
-      .map((a) => a.id)
-      .sort()
-      .join(',');
+    const addonKey = addons.map((a) => a.id).sort().join(',');
     const cartItemId = `${menuItem.id}__${size.id}__${sauce.id}__${addonKey}`;
 
     setCartItems((prev) => {
       const existing = prev.find((item) => item.cartItemId === cartItemId);
+
       if (existing) {
         return prev.map((item) =>
           item.cartItemId === cartItemId
@@ -63,6 +59,7 @@ export default function App() {
             : item,
         );
       }
+
       return [
         ...prev,
         {
@@ -82,8 +79,10 @@ export default function App() {
 
   const handleQuickAdd = (dish: MenuItem) => {
     const cartItemId = `${dish.id}__standard__none__`;
+
     setCartItems((prev) => {
       const existing = prev.find((item) => item.cartItemId === cartItemId);
+
       if (existing) {
         return prev.map((item) =>
           item.cartItemId === cartItemId
@@ -91,6 +90,7 @@ export default function App() {
             : item,
         );
       }
+
       return [
         ...prev,
         {
@@ -121,14 +121,16 @@ export default function App() {
   };
 
   const handleRemoveItem = (cartItemId: string) => {
-    setCartItems((prev) => prev.filter((item) => item.cartItemId !== cartItemId));
+    setCartItems((prev) =>
+      prev.filter((item) => item.cartItemId !== cartItemId),
+    );
   };
 
-  const handleClearCart = () => {
-    setCartItems([]);
-  };
+  const totalItems = cartItems.reduce(
+    (sum, item) => sum + item.quantity,
+    0,
+  );
 
-  const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = cartItems.reduce(
     (sum, item) => sum + item.unitPrice * item.quantity,
     0,
@@ -145,7 +147,7 @@ export default function App() {
       <main>
         <Hero />
         <MenuSection
-          onSelectDish={(dish) => setCustomizingDish(dish)}
+          onSelectDish={setCustomizingDish}
           onQuickAdd={handleQuickAdd}
         />
         <CraftAndReviews />
@@ -155,22 +157,23 @@ export default function App() {
       <footer className="border-t border-zinc-800 bg-zinc-950 py-8 text-xs text-zinc-400">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
           <p>
-            © {new Date().getFullYear()} {STORE_INFO.brandName} · {STORE_INFO.city},{' '}
-            {STORE_INFO.address}
+            © {new Date().getFullYear()} {STORE_INFO.brandName} ·{' '}
+            {STORE_INFO.city}, {STORE_INFO.address}
           </p>
+
           <div className="flex flex-wrap items-center gap-6">
-            <a href="#menu" className="hover:text-white transition-colors">
+            <a href="#menu" className="transition-colors hover:text-white">
               Меню
             </a>
-            <a href="#craft" className="hover:text-white transition-colors">
+            <a href="#craft" className="transition-colors hover:text-white">
               Про мангал
             </a>
-            <a href="#location" className="hover:text-white transition-colors">
+            <a href="#location" className="transition-colors hover:text-white">
               Як дістатися
             </a>
             <a
               href={STORE_INFO.phoneHref}
-              className="font-mono tabular-nums text-zinc-300 hover:text-white transition-colors"
+              className="font-mono tabular-nums text-zinc-300 transition-colors hover:text-white"
             >
               {STORE_INFO.phoneDisplay}
             </a>
@@ -190,7 +193,6 @@ export default function App() {
         onClose={() => setIsCartOpen(false)}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
-        onClearCart={handleClearCart}
       />
 
       {toastMessage && (
@@ -199,7 +201,10 @@ export default function App() {
           aria-live="polite"
           className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm font-medium text-white shadow-lg"
         >
-          <Check className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
+          <Check
+            className="h-4 w-4 shrink-0 text-emerald-400"
+            aria-hidden="true"
+          />
           <span>{toastMessage}</span>
           <button
             type="button"
@@ -207,7 +212,7 @@ export default function App() {
               setToastMessage(null);
               setIsCartOpen(true);
             }}
-            className="ml-2 text-xs font-semibold text-orange-400 hover:text-orange-300 cursor-pointer whitespace-nowrap"
+            className="ml-2 cursor-pointer whitespace-nowrap text-xs font-semibold text-orange-400 hover:text-orange-300"
           >
             До кошика
           </button>
