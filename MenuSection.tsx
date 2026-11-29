@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Plus, SlidersHorizontal } from 'lucide-react';
-import { CATEGORIES, MENU_ITEMS, type CategoryId, type MenuItem } from '../data/menuData';
+import { CATEGORIES, MENU_ITEMS, type CategoryId, type MenuItem } from './menuData';
 import { DishVisual } from './DishArtwork';
 
 interface MenuSectionProps {
