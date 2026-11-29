@@ -1,5 +1,3 @@
-import { NEIGHBOR_REVIEWS } from './menuData';
-
 export function CraftAndReviews() {
   return (
     <section
@@ -44,31 +42,19 @@ export function CraftAndReviews() {
           </div>
 
           <div id="reviews" className="lg:col-span-7">
-            <div className="flex items-baseline justify-between border-b border-zinc-200 pb-4">
+            <div className="border-b border-zinc-200 pb-4">
               <h3 className="font-display text-2xl font-bold text-zinc-950">
-                Відгуки сусідів із Вузовського
+                Відгуки гостей
               </h3>
-              <span className="text-xs text-zinc-500">Живі враження гостей</span>
+              <p className="mt-1 text-xs text-zinc-500">
+                Тут публікуватимуться відгуки після підтвердження їхніх авторів.
+              </p>
             </div>
-
-            <div className="mt-6 grid grid-cols-1 gap-4">
-              {NEIGHBOR_REVIEWS.map((review) => (
-                <article
-                  key={review.id}
-                  className="rounded-xl border border-zinc-200 bg-zinc-50 p-5"
-                >
-                  <p className="text-sm leading-relaxed text-zinc-800 sm:text-base">
-                    «{review.quote}»
-                  </p>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/80 pt-3 text-xs">
-                    <span className="font-semibold text-zinc-950">
-                      {review.author}{' '}
-                      <span className="font-normal text-zinc-500">· {review.street}</span>
-                    </span>
-                    <span className="text-orange-700 font-medium">{review.dishNote}</span>
-                  </div>
-                </article>
-              ))}
+            <div className="mt-6 rounded-xl border border-dashed border-zinc-300 bg-zinc-50 p-6">
+              <p className="text-sm leading-relaxed text-zinc-600">
+                Поки що немає підтверджених відгуків. Ми не показуємо вигадані оцінки чи коментарі — цей розділ
+                буде оновлено, коли з’являться реальні відгуки гостей.
+              </p>
             </div>
           </div>
         </div>
