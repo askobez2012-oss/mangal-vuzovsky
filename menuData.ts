@@ -288,7 +288,5 @@ export const STORE_INFO = {
   phoneHref: 'tel:+380674821935',
   deliveryFee: 45,
   freeDeliveryThreshold: 500,
-  telegramUrl: 'https://t.me/',
-  instagramUrl: 'https://instagram.com/',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=вулиця+Шишкіна+48А+Одеса',
 };
