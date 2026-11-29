@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, Clock, Copy, ExternalLink, MapPin, Phone } from 'lucide-react';
-import { STORE_INFO } from '../data/menuData';
+import { STORE_INFO } from './menuData';
 
 export function LocationSection() {
   const [copied, setCopied] = useState(false);
