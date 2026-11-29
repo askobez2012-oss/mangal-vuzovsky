@@ -55,7 +55,7 @@ export default function App() {
       if (existing) {
         return prev.map((item) =>
           item.cartItemId === cartItemId
-            ? { ...item, quantity: item.quantity + quantity }
+            ? { ...item, quantity: Math.min(99, item.quantity + quantity) }
             : item,
         );
       }
@@ -68,7 +68,7 @@ export default function App() {
           size,
           sauce,
           addons,
-          quantity,
+          quantity: Math.min(99, quantity),
           unitPrice,
         },
       ];
@@ -86,7 +86,7 @@ export default function App() {
       if (existing) {
         return prev.map((item) =>
           item.cartItemId === cartItemId
-            ? { ...item, quantity: item.quantity + 1 }
+            ? { ...item, quantity: Math.min(99, item.quantity + 1) }
             : item,
         );
       }
@@ -113,7 +113,7 @@ export default function App() {
       prev
         .map((item) =>
           item.cartItemId === cartItemId
-            ? { ...item, quantity: item.quantity + delta }
+            ? { ...item, quantity: Math.max(0, Math.min(99, item.quantity + delta)) }
             : item,
         )
         .filter((item) => item.quantity > 0),
