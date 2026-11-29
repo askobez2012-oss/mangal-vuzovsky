@@ -157,7 +157,7 @@ export const MENU_ITEMS: MenuItem[] = [
     baseWeight: 380,
     unit: 'г',
     basePrice: 195,
-    image:`${import.meta.env.BASE_URL} lyulya_kebab_lavash_1795862640217.jpg`,
+    image:`${import.meta.env.BASE_URL}lyulya_kebab_lavash_1795862640217.jpg`,
     customizable: true,
     highlightNote: 'Із шампура',
   },
