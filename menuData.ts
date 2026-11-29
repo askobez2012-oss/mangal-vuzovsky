@@ -49,14 +49,6 @@ export interface CartItem {
   unitPrice: number;
 }
 
-export interface ReviewItem {
-  id: string;
-  author: string;
-  street: string;
-  quote: string;
-  dishNote: string;
-}
-
 export const CATEGORIES: CategoryOption[] = [
   { id: 'all', label: 'Усе меню' },
   { id: 'shawarma', label: 'Шаурма на мангалі' },
@@ -246,33 +238,6 @@ export const MENU_ITEMS: MenuItem[] = [
     basePrice: 50,
     artworkId: 'coffee-americano',
     customizable: false,
-  },
-];
-
-export const NEIGHBOR_REVIEWS: ReviewItem[] = [
-  {
-    id: 'rev-1',
-    author: 'Олександр Коваленко',
-    street: 'вул. Шишкіна',
-    quote:
-      'Нарешті на Вузовському з’явилася шаурма не з електровертіла, а зі справжнім запахом димку. Беру «Одеську XL» після роботи — лаваш хрусткий, м’яса не шкодують.',
-    dishNote: 'Замовляє: Одеська XL з сулугуні',
-  },
-  {
-    id: 'rev-2',
-    author: 'Марина Ткаченко',
-    street: 'ЖК «Вузовський»',
-    quote:
-      'Зручно зателефонувати чи оформити замовлення на сайті дорогою додому — за 7–10 хвилин усе вже тепле в пакеті, жодної черги під віконцем.',
-    dishNote: 'Замовляє: Класична з куркою + айран',
-  },
-  {
-    id: 'rev-3',
-    author: 'Дмитро Савченко',
-    street: 'Люстдорфська дорога',
-    quote:
-      'Раніше їздили по люля у центр, тепер беремо тут. Телятина соковита, часниковий соус без зайвого майонезу, а порції вистачає до вечора.',
-    dishNote: 'Замовляє: Люля-кебаб у лаваші',
   },
 ];
 
