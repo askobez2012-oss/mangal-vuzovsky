@@ -1,4 +1,4 @@
-import { NEIGHBOR_REVIEWS } from '../data/menuData';
+import { NEIGHBOR_REVIEWS } from './menuData';
 
 export function CraftAndReviews() {
   return (
