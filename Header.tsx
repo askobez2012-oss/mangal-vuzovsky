@@ -1,5 +1,5 @@
 import { ShoppingBag } from 'lucide-react';
-import { STORE_INFO } from '../data/menuData';
+import { STORE_INFO } from './menuData';
 
 interface HeaderProps {
   totalItems: number;
