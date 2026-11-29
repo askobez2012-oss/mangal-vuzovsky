@@ -78,12 +78,14 @@ export function Hero() {
               <span aria-hidden="true">·</span>
               <span className="font-mono tabular-nums">Видача: {STORE_INFO.prepTime}</span>
               <span aria-hidden="true">·</span>
-              <a
-                href={STORE_INFO.phoneHref}
-                className="font-mono tabular-nums text-zinc-200 hover:text-orange-400 transition-colors"
-              >
-                {STORE_INFO.phoneDisplay}
-              </a>
+              {STORE_INFO.phoneDisplay && (
+                <a
+                  href={STORE_INFO.phoneHref}
+                  className="font-mono tabular-nums text-zinc-200 hover:text-orange-400 transition-colors"
+                >
+                  {STORE_INFO.phoneDisplay}
+                </a>
+              )}
             </div>
           </div>
 
