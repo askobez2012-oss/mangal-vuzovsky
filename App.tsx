@@ -171,12 +171,14 @@ export default function App() {
             <a href="#location" className="transition-colors hover:text-white">
               Як дістатися
             </a>
-            <a
-              href={STORE_INFO.phoneHref}
-              className="font-mono tabular-nums text-zinc-300 transition-colors hover:text-white"
-            >
-              {STORE_INFO.phoneDisplay}
-            </a>
+            {STORE_INFO.phoneDisplay && (
+              <a
+                href={STORE_INFO.phoneHref}
+                className="font-mono tabular-nums text-zinc-300 transition-colors hover:text-white"
+              >
+                {STORE_INFO.phoneDisplay}
+              </a>
+            )}
           </div>
         </div>
       </footer>
