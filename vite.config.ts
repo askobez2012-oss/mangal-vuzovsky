@@ -8,6 +8,7 @@ import {defineConfig} from 'vite';
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  base: '/mangal-vuzovsky/',
   plugins: [
     react(),
     tailwindcss(),
