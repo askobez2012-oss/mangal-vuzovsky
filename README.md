@@ -1,20 +1,32 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Мангал на Вузовському
 
-# Run and deploy your AI Studio app
+Вебсайт меню та оформлення замовлень для закладу.
 
-This contains everything you need to run your app locally.
+## Локальний запуск
 
-View your app in AI Studio: https://ai.studio/apps/4ee363f5-1f75-43ba-a146-0c4bcab7498c
+Потрібен Node.js 20.19+ або 22.12+.
 
-## Run Locally
+1. Встановіть залежності:
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+
+2. Створіть локальний файл налаштувань:
+
+   `cp .env.example .env.local`
+
+3. Відкрийте `.env.local` і вкажіть реальний номер WhatsApp закладу у форматі міжнародного коду, лише цифри:
+
+   `VITE_WHATSAPP_NUMBER=380XXXXXXXXX`
+
+   Не використовуйте номер із прикладу — замініть його на номер, який справді приймає повідомлення WhatsApp.
+
+4. Запустіть сайт:
+
    `npm run dev`
+
+## Перевірка перед публікацією
+
+- `npm run lint` — перевірка TypeScript.
+- `npm run build` — production-збірка.
+
+Якщо `VITE_WHATSAPP_NUMBER` не задано, форма не відкриє фальшивий номер: вона покаже повідомлення про необхідність налаштування.
