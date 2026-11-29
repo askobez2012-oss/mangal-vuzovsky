@@ -13,7 +13,7 @@ interface CartDrawerProps {
   onRemoveItem: (cartItemId: string) => void;
 }
 
-const WHATSAPP_NUMBER = '380500000000'; // ДЕМО-НОМЕР. Заменить на реальный номер заведения.
+const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\\D/g, '');
 
 export function CartDrawer({
   isOpen,
@@ -82,6 +82,8 @@ export function CartDrawer({
 
   const handleSubmitOrder = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setFormError(null);
+    setMessagePrepared(false);
 
     const trimmedName = customerName.trim();
     const digitsCount = phone.replace(/\D/g, '').length;
@@ -96,8 +98,8 @@ export function CartDrawer({
       return;
     }
 
-    if (digitsCount < 9) {
-      setFormError('Перевірте номер телефону — потрібно щонайменше 9 цифр.');
+    if (digitsCount < 9 || digitsCount > 15) {
+      setFormError('Перевірте номер телефону — введіть від 9 до 15 цифр.');
       return;
     }
 
@@ -106,12 +108,15 @@ export function CartDrawer({
       return;
     }
 
-    if (timeSlot === 'custom' && !customTime) {
-      setFormError('Оберіть бажаний час приготування.');
+    if (timeSlot === 'custom' && (!customTime || customTime < '10:00' || customTime > '21:45')) {
+      setFormError('Оберіть час у межах графіка: з 10:00 до 21:45.');
       return;
     }
 
-    setFormError(null);
+    if (!/^\\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+      setFormError('Замовлення ще не налаштоване: власнику сайту потрібно вказати номер WhatsApp у VITE_WHATSAPP_NUMBER.');
+      return;
+    }
 
     const orderLines = items.map((item, index) => {
       const options = [
