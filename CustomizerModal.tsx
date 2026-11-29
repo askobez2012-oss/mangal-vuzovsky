@@ -8,7 +8,7 @@ import {
   type MenuItem,
   type SauceOption,
   type SizeOption,
-} from '../data/menuData';
+} from './menuData';
 import { DishVisual } from './DishArtwork';
 
 interface CustomizerModalProps {
