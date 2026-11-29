@@ -241,6 +241,8 @@ export const MENU_ITEMS: MenuItem[] = [
   },
 ];
 
+const STORE_PHONE = (import.meta.env.VITE_STORE_PHONE ?? '').replace(/\\D/g, '');
+
 export const STORE_INFO = {
   brandName: 'Мангал на Вузовському',
   city: 'Одеса',
@@ -249,8 +251,8 @@ export const STORE_INFO = {
   landmark: 'кут із Люстдорфською дорогою, навпроти скверу',
   hours: 'Щодня з 10:00 до 22:00',
   prepTime: '7–10 хв',
-  phoneDisplay: '+38 (067) 482-19-35',
-  phoneHref: 'tel:+380674821935',
+  phoneDisplay: STORE_PHONE ? `+${STORE_PHONE}` : '',
+  phoneHref: STORE_PHONE ? `tel:+${STORE_PHONE}` : '',
   deliveryFee: 45,
   freeDeliveryThreshold: 500,
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=вулиця+Шишкіна+48А+Одеса',
