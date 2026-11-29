@@ -13,7 +13,7 @@ interface CartDrawerProps {
   onRemoveItem: (cartItemId: string) => void;
 }
 
-const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\\D/g, '');
+const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
 
 export function CartDrawer({
   isOpen,
@@ -113,7 +113,7 @@ export function CartDrawer({
       return;
     }
 
-    if (!/^\\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+    if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
       setFormError('Замовлення ще не налаштоване: власнику сайту потрібно вказати номер WhatsApp у VITE_WHATSAPP_NUMBER.');
       return;
     }
